@@ -10,3 +10,16 @@ and the path built-in module.
 
 
 */
+const path = require("path");
+const taskManager = require("./taskManager");
+const fileHandler = require("./fileHandler");
+
+const filePath = path.join(__dirname, "tasks.json");
+
+let tasks = fileHandler.loadTasks(filePath);
+
+taskManager.addTasks(tasks, "Wrap gifts");
+taskManager.addTasks(tasks, "pick up party hats")
+taskManager.listTasks(tasks);
+
+fileHandler.saveTasks(filePath, tasks);

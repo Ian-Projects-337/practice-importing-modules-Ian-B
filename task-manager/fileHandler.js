@@ -9,3 +9,22 @@ format.
 If the file doesn’t exist, return an empty array
 
 */
+const fs = require("fs");
+const { json } = require("stream/consumers");
+
+function saveTasks(filePath, tasks) {
+  fs.writeFileSync(filePath, JSON.stringify(tasks));
+  console.log("Tasks saved successfuly!");
+}
+
+function loadTasks(filePath) {
+  if (fs.existsSync(filePath)) {
+    const data = fs.readFileSync(filePath, "utf-8");
+    return JSON.parse(data);
+  } else {
+    console.log("File does not exist");
+    return [];
+  }
+}
+
+module.exports = { saveTasks, loadTasks }; 
